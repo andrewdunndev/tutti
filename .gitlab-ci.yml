@@ -188,7 +188,7 @@ package:
 # edits one and forgets to mirror.
 schema-sync:
   stage: lint
-  image: registry.gitlab.com/dunn.dev/pipeline/ci-go:4.26.0@sha256:f520b93906d1ecc170f349ff398467fca3892939e1467161f53154d17cfcebd5
+  image: registry.gitlab.com/dunn.dev/pipeline/ci-go:4.27.0@sha256:68d710cef7f3701ecb1c2575750a2c8f95e295fc0128e0e94db6c5a134bb8a93
   script:
     - |
       if ! cmp -s schema/manifest.v1.json internal/schema/manifest.v1.json; then
@@ -207,7 +207,7 @@ schema-sync:
 # until a go-test catalog component lands.
 test:
   stage: test
-  image: registry.gitlab.com/dunn.dev/pipeline/ci-go:4.26.0@sha256:f520b93906d1ecc170f349ff398467fca3892939e1467161f53154d17cfcebd5
+  image: registry.gitlab.com/dunn.dev/pipeline/ci-go:4.27.0@sha256:68d710cef7f3701ecb1c2575750a2c8f95e295fc0128e0e94db6c5a134bb8a93
   variables:
     CGO_ENABLED: "1"
     GOMODCACHE: $CI_PROJECT_DIR/.gomodcache
