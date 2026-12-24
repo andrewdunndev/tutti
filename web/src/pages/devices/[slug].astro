@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
+import buildings from '@phosphor-icons/core/assets/duotone/buildings-duotone.svg?raw';
 import { groupCaptures, decisionSummary, driveSummary, formatDate } from '../../lib/devices';
 
 export async function getStaticPaths() {
@@ -77,7 +78,7 @@ function contributorUrl(c: string): string {
 
     {device.meta?.links?.manufacturer && (
       <nav class="hero-links" aria-label="Manufacturer link">
-        <a href={device.meta.links.manufacturer} target="_blank" rel="noopener"><i class="ph-duotone ph-buildings" aria-hidden="true"></i>manufacturer</a>
+        <a href={device.meta.links.manufacturer} target="_blank" rel="noopener"><i aria-hidden="true" set:html={buildings} />manufacturer</a>
       </nav>
     )}
 
@@ -366,6 +367,13 @@ function contributorUrl(c: string): string {
   .hero-links a i {
     font-size: 1.1em;
     line-height: 1;
+  }
+  .hero-links a i :global(svg) {
+    display: block;
+    width: 1em;
+    height: 1em;
+    /* keeps the link's width: letter-spacing no longer reaches the icon */
+    margin-right: 0.145em;
   }
   .hero-links a:hover,
   .hero-links a:focus-visible {
